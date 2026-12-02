@@ -6,6 +6,10 @@
 <title>Prévias · BeatsLab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1332154045499116');fbq('track','PageView');
+</script>
 <style>
 /* VOICE: rua, direto, sem enrolação — fala igual a cena do trap/drill.
    IDEA: um muro de lambe-lambe à noite: cada beat é um cartaz colado com fita.
@@ -128,6 +132,24 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
 .toast button{margin-left:auto;border:0;background:transparent;font-size:20px;width:44px;height:44px}
 @media(max-width:860px){.hero .wrap,.pack .wrap{grid-template-columns:minmax(0,1fr)}.col{max-width:520px;width:100%;margin:0 auto}}
 @media(max-width:600px){.ig{display:none}.logo{font-size:19px}.cta{padding:0 12px;font-size:14px}.dock .wrap{grid-template-columns:minmax(0,1fr) auto}.dk-b.side{display:none}.dk-m{grid-row:1;grid-column:1/-1}.card .bpm b{font-size:56px}}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{background:rgba(0,0,0,.12);padding:12px 14px;font-weight:700;font-size:15px}
+.steps li::before{content:none}
+.steps b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1}
+.dm{display:inline-flex;margin-top:18px;font-weight:800;color:#120800;text-decoration:underline}
+@media(max-width:600px){
+.col{display:none}.hero{padding-top:22px}.hero h1{font-size:54px}.lead{margin:12px 0 18px}
+.grid{gap:10px}
+.card{display:grid;grid-template-columns:52px 88px minmax(0,1fr) 40px;grid-template-areas:"p b w h" "p k w h";align-items:center;column-gap:10px;padding:12px 10px 12px 12px;clip-path:none;border-radius:6px;transform:none}
+.card .n,.card .meta{display:none}
+.card .ctl{display:contents}
+.card .pbtn{grid-area:p;width:48px;height:48px}
+.card .bpm{grid-area:b;margin:0}.card .bpm b{font-size:34px}.card .bpm em{font-size:11px}
+.card .key{grid-area:k;font-size:13px;padding:1px 8px;margin-top:2px;justify-self:start;white-space:nowrap;transform:none}
+.card .wave{grid-area:w;height:44px;width:100%}
+.card .heart{grid-area:h;position:static;width:40px;height:40px}
+.steps{grid-template-columns:minmax(0,1fr)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -142,10 +164,10 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
 <section class="hero"><div class="wrap">
   <div>
     <h1 class="h">Ouve antes.<span class="s">Grava</span><span class="o">depois.</span></h1>
-    <p class="lead">Aperta o play e escuta a parte mais pesada de cada beat. Essas são só algumas prévias do <b>pack com 150 beats</b>, que já vem com licença pra você lançar nas plataformas.</p>
+    <p class="lead">Aperta o play e as prévias tocam uma atrás da outra, só a parte mais pesada de cada beat. Essas são só algumas prévias do <b>pack com 150 beats</b>, que já vem com licença pra você lançar nas plataformas.</p>
     <div class="row">
-      <button class="cta" id="shuffle" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Tocar aleatório</button>
-      <a class="ghost" href="#beats">Ver todos os beats ↓</a>
+      <button class="cta" id="playall" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Ouvir as prévias</button>
+      <button class="ghost" id="shuffle" type="button">Aleatório</button>
     </div>
     <div class="price"><span class="tape">150 BEATS · R$29,90</span><small>Menos de 20 centavos por beat, com licença de distribuição inclusa.</small></div>
   </div>
@@ -178,18 +200,23 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   <div>
     <h2 class="h">Curtiu? Leva os 150.</h2>
     <ul>
-      <li>150 beats pra você escolher e gravar</li>
-      <li>Licença pra distribuir nas plataformas</li>
-      <li>Pagamento seguro pela Kiwify</li>
-      <li>Quer um beat no seu tom e BPM? Chama na DM</li>
+      <li>150 beats de trap, funk e drill pra escolher e gravar</li>
+      <li>Licença pra lançar no Spotify, YouTube e todas as plataformas</li>
+      <li>Pagamento seguro pela Kiwify, no Pix ou cartão</li>
     </ul>
+    <ol class="steps">
+      <li><b>1</b>Paga no Pix ou cartão</li>
+      <li><b>2</b>Chega na hora no teu e-mail</li>
+      <li><b>3</b>Baixa e grava</li>
+    </ol>
+    <a class="dm" href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Quer um beat exclusivo, no teu tom e BPM? Chama no Direct</a>
   </div>
   <div class="ticket">
     <div class="old">Pack completo</div>
     <div class="val">R$29,90</div>
     <div class="per">Menos de R$0,20 por beat</div>
     <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Quero os 150 beats</a>
-    <span class="alt">Precisa de voz? <a href="https://pay.kiwify.com.br/EZhkKzK" target="_blank" rel="noopener">20 presets de voz por R$9,90</a></span>
+    <span class="alt">No pagamento dá pra adicionar 5 presets de gravação por + R$ 10.</span>
   </div>
 </div></section>
 
@@ -197,7 +224,8 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   <h2 class="h">Dúvidas rápidas</h2>
   <details><summary>Posso lançar minha música com esses beats?</summary><p>Pode. O pack vem com licença pra distribuição, então você grava e sobe nas plataformas.</p></details>
   <details><summary>As prévias são o beat inteiro?</summary><p>Não. Cada prévia é um trecho de 30 segundos da parte mais forte do beat. No pack você recebe os beats completos.</p></details>
-  <details><summary>Quero um beat num tom ou BPM específico. Dá?</summary><p>Dá. Manda mensagem no <a href="https://www.instagram.com/beatslabco/" target="_blank" rel="noopener">@beatslabco</a> com o tom e o BPM que você quer.</p></details>
+  <details><summary>Quero um beat num tom ou BPM específico. Dá?</summary><p>Dá. Manda mensagem no <a href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Direct do @beatslabco</a> com o tom, o BPM e uma referência.</p></details>
+  <details><summary>Como eu recebo os beats?</summary><p>Logo depois do pagamento chega no teu e-mail o link pra baixar os 150 beats. Funciona no celular e no computador.</p></details>
 </div></section>
 
 <footer><div class="wrap">BeatsLab · Prod. Morfxs · Prévias de 30 segundos. Atalhos: espaço pausa, ← → troca de beat.</div></footer>
@@ -213,7 +241,7 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
     <canvas id="viz"></canvas>
     <div class="prog" id="prog"><i id="progI"></i></div>
   </div>
-  <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Comprar</a>
+  <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Comprar R$29,90</a>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="toastT">Já ouviu 3? Tem mais 147 no pack.</span><a href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Ver oferta</a><button type="button" id="toastX" aria-label="Fechar">×</button></div>
@@ -275,6 +303,7 @@ function play(i){
   if(prev>=0) drawWave(prev);
   $('#dkT').textContent=`#${String(i+1).padStart(2,'0')} · ${BEATS[i].bpm} BPM · ${BEATS[i].key}`;
   $('#dock').classList.add('show');
+  if(!heard.size||!window._vc){window._vc=1;try{fbq('track','ViewContent',{content_name:'Previa beat'})}catch(e){}}
   heard.add(BEATS[i].id); store.set('bl_heard',[...heard]); meter();
   if(heard.size===3&&!toastShown){toastShown=true;setTimeout(()=>$('#toast').classList.add('show'),2500)}
 }
@@ -290,6 +319,8 @@ grid.addEventListener('click',e=>{
 });
 $('#pp').onclick=()=>{cur<0?play(0):play(cur)};
 $('#next').onclick=()=>step(1); $('#prev').onclick=()=>step(-1);
+$('#playall').onclick=()=>{const v=visible();if(!v.length)return;const n=cur>=0?cur:v[0];if(n!==cur){play(n)}else if(audio.paused)audio.play();cards[n].scrollIntoView({block:'center',behavior:'smooth'})};
+document.querySelectorAll('a[href*="kiwify"]').forEach(a=>a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout')}catch(e){}}));
 $('#shuffle').onclick=()=>{const v=visible();let n;do{n=v[Math.floor(Math.random()*v.length)]}while(v.length>1&&n===cur);play(n);cards[n].scrollIntoView({block:'center',behavior:'smooth'})};
 $('#prog').onclick=e=>{if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*audio.duration};
 $('#toastX').onclick=()=>$('#toast').classList.remove('show');
