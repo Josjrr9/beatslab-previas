@@ -105,6 +105,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ticket .alt{display:block;margin-top:14px;font-size:14px;color:var(--mut)}
 .ticket .alt a{color:var(--cy)}
 
+
+/* botão de compra piscando */
+.buy{animation:buyPulse 1.2s ease-in-out infinite;position:relative}
+.buy:hover{animation-play-state:paused}
+@keyframes buyPulse{0%,100%{background:var(--or);box-shadow:4px 4px 0 #000,0 0 0 0 rgba(255,210,26,.7);transform:scale(1)}50%{background:var(--ye);box-shadow:4px 4px 0 #000,0 0 0 10px rgba(255,210,26,0);transform:scale(1.05)}}
+.buy .arr{display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
 /* licença */
 .lic{padding:48px 0 8px}
 .lic h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:8px}
@@ -195,7 +202,7 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   <div class="logo">BEATS<span>LAB</span> <span class="mk" style="color:var(--mut);font-size:15px">prod. morfxs</span></div>
   <div class="sp"></div>
   <a class="ig" href="https://www.instagram.com/beatslabco/" target="_blank" rel="noopener">@beatslabco</a>
-  <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Pack R$29,90</a>
+  <a class="cta buy" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Compre aqui <span class="arr">🔥</span></a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -263,7 +270,7 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
     <div class="old">Pack completo</div>
     <div class="val">R$29,90</div>
     <div class="per">Menos de R$0,20 por beat</div>
-    <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Quero os 150 beats</a>
+    <a class="cta buy" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Compre aqui: quero os 150 beats</a>
     <span class="alt">No pagamento dá pra adicionar 5 presets de gravação por + R$ 10.</span>
   </div>
 </div></section>
@@ -300,7 +307,7 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
     <canvas id="viz"></canvas>
     <div class="prog" id="prog"><i id="progI"></i></div>
   </div>
-  <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Comprar R$29,90</a>
+  <a class="cta buy" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Compre aqui · R$29,90</a>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="toastT">Já ouviu 3? Tem mais 147 no pack, por R$29,90.</span><a href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Ver oferta</a><button type="button" id="toastX" aria-label="Fechar">×</button></div>
