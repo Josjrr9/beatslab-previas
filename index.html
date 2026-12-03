@@ -104,6 +104,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ticket .cta{width:100%;justify-content:center;font-size:18px;min-height:56px}
 .ticket .alt{display:block;margin-top:14px;font-size:14px;color:var(--mut)}
 .ticket .alt a{color:var(--cy)}
+
+/* licença */
+.lic{padding:48px 0 8px}
+.lic h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:8px}
+.lic .sub{color:#cfcac0;max-width:46em;margin:0 0 22px}
+.lsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:l}
+.lsteps li{background:var(--wall);border-top:5px solid var(--cy);padding:20px 18px;counter-increment:l}
+.lsteps li::before{content:counter(l);display:block;font-family:Anton,sans-serif;font-size:44px;line-height:1;color:var(--cy);margin-bottom:8px}
+.lsteps b{display:block;font-size:18px;margin-bottom:6px}
+.lsteps p{margin:0;color:#cfcac0;font-size:15px}
+.lsteps a{color:var(--ye);font-weight:800}
+.lnote{margin-top:16px;color:var(--mut);font-size:14px}
+@media(max-width:760px){.lsteps{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{padding:52px 0 30px}
 .faq h2{font-size:clamp(32px,4vw,44px);margin-bottom:16px}
@@ -150,10 +163,34 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
 .card .heart{grid-area:h;position:static;width:40px;height:40px}
 .steps{grid-template-columns:minmax(0,1fr)}
 }
+
+/* promo */
+.ticker{background:var(--ye);color:#111;overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.03em;height:32px;display:flex;align-items:center}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+.ticker span{margin-right:38px}
+@keyframes tick{to{transform:translateX(-100%)}}
+.promo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1b1b1d;border:2px solid var(--or);padding:8px 14px 8px 8px;border-radius:6px;margin-bottom:18px;font-weight:700;font-size:16px}
+.promo .hot{background:var(--or);color:#120800;font-family:Anton,sans-serif;font-weight:400;font-size:17px;padding:4px 10px 2px;border-radius:3px;animation:pulse 1.6s ease-in-out infinite}
+.promo b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--ye)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,90,31,.25)}}
+.quick{margin:4px 0 22px}
+.quick p{margin:0 0 10px;font-weight:800;font-size:15px;color:var(--ye)}
+.qrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.qb{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border:2px solid #333;background:#161618;border-radius:8px;text-align:left}
+.qb:hover,.qb.on{border-color:var(--or)}
+.qb i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--or);color:#120800;display:grid;place-items:center;font-style:normal}
+.qb i svg{width:16px;height:16px}
+.qb span{display:grid;line-height:1.15;font-size:13px;color:var(--mut)}
+.qb strong{font-family:Anton,sans-serif;font-weight:400;font-size:20px;color:var(--ink)}
+.gen{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#6d675c}
+.card.funk .gen{color:#c2185b}
+@media(max-width:600px){.hero h1{font-size:42px}.hero h1 .s{display:inline;margin:0 .2em}.lead{font-size:15px}.promo{font-size:14px;margin-bottom:14px}.promo b{font-size:21px}.qb{flex-direction:column;align-items:flex-start;gap:6px;min-height:0;padding:10px}.qb strong{font-size:18px}.gen{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker div{padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="ticker" aria-hidden="true"><div><span>PROMOÇÃO · 150 BEATS POR R$29,90 · TRAP, FUNK E DRILL · OUVE AS PRÉVIAS DE GRAÇA AQUI EMBAIXO ·</span><span>PROMOÇÃO · 150 BEATS POR R$29,90 · TRAP, FUNK E DRILL · OUVE AS PRÉVIAS DE GRAÇA AQUI EMBAIXO ·</span><span>PROMOÇÃO · 150 BEATS POR R$29,90 · TRAP, FUNK E DRILL · OUVE AS PRÉVIAS DE GRAÇA AQUI EMBAIXO ·</span></div></div>
 <header class="top"><div class="wrap">
   <div class="logo">BEATS<span>LAB</span> <span class="mk" style="color:var(--mut);font-size:15px">prod. morfxs</span></div>
   <div class="sp"></div>
@@ -163,13 +200,22 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
 
 <section class="hero"><div class="wrap">
   <div>
+    <div class="promo"><span class="hot">PROMOÇÃO</span><span>150 beats com licença por <b>R$29,90</b></span></div>
     <h1 class="h">Ouve antes.<span class="s">Grava</span><span class="o">depois.</span></h1>
-    <p class="lead">Aperta o play e as prévias tocam uma atrás da outra, só a parte mais pesada de cada beat. Essas são só algumas prévias do <b>pack com 150 beats</b>, que já vem com licença pra você lançar nas plataformas.</p>
+    <p class="lead">Escuta as prévias de graça antes de comprar. Cada uma é a parte mais pesada do beat, e todas estão dentro do <b>pack com 150 beats</b>, com licença pra lançar nas plataformas.</p>
+    <div class="quick">
+      <p>Dá o play aqui mesmo:</p>
+      <div class="qrow">
+        <button class="qb" type="button" data-q="14"><i></i><span><strong>Funk</strong>130 BPM</span></button>
+        <button class="qb" type="button" data-q="7"><i></i><span><strong>Trap</strong>130 BPM</span></button>
+        <button class="qb" type="button" data-q="12"><i></i><span><strong>Trap</strong>142 BPM</span></button>
+      </div>
+    </div>
     <div class="row">
-      <button class="cta" id="playall" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Ouvir as prévias</button>
+      <button class="cta" id="playall" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Ouvir todas as prévias</button>
+      <a class="ghost" href="#pack">Ver a oferta</a>
       <button class="ghost" id="shuffle" type="button">Aleatório</button>
     </div>
-    <div class="price"><span class="tape">150 BEATS · R$29,90</span><small>Menos de 20 centavos por beat, com licença de distribuição inclusa.</small></div>
   </div>
   <div class="col" aria-hidden="true">
     <div class="ph a"><img src="p1.jpg" alt=""></div>
@@ -179,13 +225,15 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
-<div class="wrap"><div class="meter" aria-live="polite"><b id="mN">0/13</b><div class="bar"><i id="mB"></i></div><span id="mT">Prévias ouvidas. O pack completo tem 150.</span></div></div>
+<div class="wrap"><div class="meter" aria-live="polite"><b id="mN">0/15</b><div class="bar"><i id="mB"></i></div><span id="mT">Prévias ouvidas. O pack completo tem 150.</span></div></div>
 
 <section class="wall" id="beats"><div class="wrap">
   <div class="whead">
     <h2 class="h">O muro de beats</h2>
-    <div class="chips" role="group" aria-label="Filtrar por velocidade">
+    <div class="chips" role="group" aria-label="Filtrar beats">
       <button class="chip" data-f="all" aria-pressed="true" type="button">Todos</button>
+      <button class="chip" data-f="funk" aria-pressed="false" type="button">Funk</button>
+      <button class="chip" data-f="trap" aria-pressed="false" type="button">Trap</button>
       <button class="chip" data-f="slow" aria-pressed="false" type="button">Mais lentos (até 125)</button>
       <button class="chip" data-f="mid" aria-pressed="false" type="button">Médios (126 a 135)</button>
       <button class="chip" data-f="fast" aria-pressed="false" type="button">Rápidos (136+)</button>
@@ -201,13 +249,13 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
     <h2 class="h">Curtiu? Leva os 150.</h2>
     <ul>
       <li>150 beats de trap, funk e drill pra escolher e gravar</li>
-      <li>Licença pra lançar no Spotify, YouTube e todas as plataformas</li>
+      <li>Licença pra lançar no Spotify, YouTube e todas as plataformas (<a href="#licenca">veja como funciona</a>)</li>
       <li>Pagamento seguro pela Kiwify, no Pix ou cartão</li>
     </ul>
     <ol class="steps">
       <li><b>1</b>Paga no Pix ou cartão</li>
       <li><b>2</b>Chega na hora no teu e-mail</li>
-      <li><b>3</b>Baixa e grava</li>
+      <li><b>3</b>Chama no Direct pra criar tua licença</li>
     </ol>
     <a class="dm" href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Quer um beat exclusivo, no teu tom e BPM? Chama no Direct</a>
   </div>
@@ -220,12 +268,23 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   </div>
 </div></section>
 
+<section class="lic" id="licenca"><div class="wrap">
+  <h2 class="h">Como funciona a licença</h2>
+  <p class="sub">Todo beat do pack pode ser lançado no Spotify, YouTube e nas outras plataformas. A licença sai no teu nome, com a música que você gravou.</p>
+  <ol class="lsteps">
+    <li><b>Compra o pack</b><p>Paga no Pix ou cartão e os 150 beats chegam na hora no teu e-mail.</p></li>
+    <li><b>Chama no Instagram</b><p>Depois da compra, manda mensagem no <a href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Direct do @beatslabco</a> com o nome da música e qual beat você usou. A gente cria a tua licença de distribuição.</p></li>
+    <li><b>Lança tua música</b><p>Com a licença em mãos, é só subir na distribuidora. A gente recomenda a <a href="https://musicpro.live/" target="_blank" rel="noopener">MusicPRO</a>.</p></li>
+  </ol>
+  <p class="lnote">Ficou com dúvida sobre a licença antes de comprar? Chama no Direct que a gente explica.</p>
+</div></section>
+
 <section class="faq"><div class="wrap">
   <h2 class="h">Dúvidas rápidas</h2>
-  <details><summary>Posso lançar minha música com esses beats?</summary><p>Pode. O pack vem com licença pra distribuição, então você grava e sobe nas plataformas.</p></details>
+  <details><summary>Posso lançar minha música com esses beats?</summary><p>Pode. Depois da compra, chama a gente no <a href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Direct do @beatslabco</a> com o nome da música e o beat que você usou, e a gente cria a tua licença de distribuição. Pra lançar, recomendamos a distribuidora <a href="https://musicpro.live/" target="_blank" rel="noopener">MusicPRO</a>.</p></details>
   <details><summary>As prévias são o beat inteiro?</summary><p>Não. Cada prévia é um trecho de 30 segundos da parte mais forte do beat. No pack você recebe os beats completos.</p></details>
   <details><summary>Quero um beat num tom ou BPM específico. Dá?</summary><p>Dá. Manda mensagem no <a href="https://ig.me/m/beatslabco" target="_blank" rel="noopener">Direct do @beatslabco</a> com o tom, o BPM e uma referência.</p></details>
-  <details><summary>Como eu recebo os beats?</summary><p>Logo depois do pagamento chega no teu e-mail o link pra baixar os 150 beats. Funciona no celular e no computador.</p></details>
+  <details><summary>Como eu recebo os beats?</summary><p>Logo depois do pagamento chega no teu e-mail o link pra baixar os 150 beats. Funciona no celular e no computador. A licença é feita pelo Direct do Instagram.</p></details>
 </div></section>
 
 <footer><div class="wrap">BeatsLab · Prod. Morfxs · Prévias de 30 segundos. Atalhos: espaço pausa, ← → troca de beat.</div></footer>
@@ -244,11 +303,11 @@ footer{padding:30px 0 20px;color:var(--mut);font-size:14px}
   <a class="cta" href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Comprar R$29,90</a>
 </div></div>
 
-<div class="toast" id="toast" role="status"><span id="toastT">Já ouviu 3? Tem mais 147 no pack.</span><a href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Ver oferta</a><button type="button" id="toastX" aria-label="Fechar">×</button></div>
+<div class="toast" id="toast" role="status"><span id="toastT">Já ouviu 3? Tem mais 147 no pack, por R$29,90.</span><a href="https://pay.kiwify.com.br/vYtp1Yx" target="_blank" rel="noopener">Ver oferta</a><button type="button" id="toastX" aria-label="Fechar">×</button></div>
 
 <script>
 {
-const BEATS=[{"id":1,"bpm":116,"key":"G menor","file":"beat01.mp3","start":33,"dur":116,"peaks":[0.4,0.69,0.72,0.71,0.75,0.67,0.73,0.4,0.51,1.0,0.8,0.75,0.69,0.69,0.64,0.59,0.7,0.57,0.7,0.7,0.7,0.71,0.71,0.68,0.65,0.76,0.64,0.67,0.61,0.93,0.78,0.74,0.69,0.64,0.63,0.63,0.58,0.82,0.73,0.77,0.77,0.74,0.7,0.69,0.67,0.65,0.63,0.28,0.64,0.71,0.73,0.7,0.68,0.66,0.62,0.61,0.59,0.58,0.58,0.7,0.76,0.73,0.72,0.69,0.67,0.65,0.58,0.45,0.33,0.27,0.22,0.18]},{"id":2,"bpm":120,"key":"F# menor","file":"beat02.mp3","start":18,"dur":98,"peaks":[0.18,0.19,0.18,0.18,1.0,0.41,0.86,0.19,0.18,0.18,0.69,0.56,0.71,0.78,0.56,0.19,0.2,0.19,0.18,0.19,0.19,0.87,0.38,0.18,0.19,1.0,0.43,0.62,0.19,0.19,0.18,0.18,0.36,0.87,0.19,0.2,0.18,0.18,0.19,0.19,0.19,0.18,0.87,0.39,0.95,0.28,0.18,0.18,0.19,1.0,0.43,0.62,0.99,0.22,0.19,0.19,0.18,0.19,0.19,0.36,0.88,0.19,0.19,0.86,0.39,0.77,0.22,0.18,0.46,0.29,0.22,0.18]},{"id":3,"bpm":125,"key":"A menor","file":"beat03.mp3","start":16,"dur":95,"peaks":[0.18,0.18,0.18,0.33,0.5,0.6,0.57,0.33,0.19,0.2,0.18,0.18,0.18,0.18,0.18,0.18,0.61,0.52,0.32,0.19,0.18,0.18,0.19,0.63,0.68,0.61,0.22,0.2,0.19,0.18,0.18,0.53,0.61,1.0,0.72,0.25,0.19,0.19,0.18,0.18,0.49,0.34,0.62,0.56,0.31,0.19,0.2,0.18,0.18,0.18,0.18,0.18,0.38,0.44,0.53,0.31,0.19,0.18,0.18,0.19,0.64,0.67,0.61,0.2,0.2,0.19,0.18,0.18,0.32,0.28,0.24,0.18]},{"id":4,"bpm":125,"key":"F# menor","file":"beat04.mp3","start":54,"dur":95,"peaks":[0.22,0.21,0.21,0.99,0.23,0.2,0.22,0.2,0.38,0.88,0.71,0.55,0.2,0.2,0.2,0.51,0.83,0.21,0.94,0.22,0.21,0.76,0.49,0.19,0.2,0.22,0.22,0.93,0.3,0.22,0.2,0.21,0.19,0.2,0.22,0.81,0.79,0.43,0.23,0.19,1.0,0.21,0.2,0.22,0.2,0.59,0.69,0.83,0.41,0.2,0.2,0.2,0.63,0.71,0.22,0.94,0.2,0.21,0.87,0.37,0.2,0.22,0.21,0.22,0.97,0.25,0.22,0.19,0.19,0.18,0.18,0.18]},{"id":5,"bpm":125,"key":"F menor","file":"beat05.mp3","start":122,"dur":172,"peaks":[0.18,0.98,0.98,0.25,0.23,0.79,0.46,0.22,0.22,0.22,0.21,0.2,0.23,0.99,0.55,0.72,0.22,0.57,0.35,0.21,0.8,0.46,0.23,0.23,0.99,0.23,0.22,0.22,0.21,0.21,0.22,0.22,0.23,0.21,0.21,0.23,0.22,0.21,0.21,0.99,0.23,0.23,0.87,0.37,0.23,0.22,0.22,0.21,0.21,0.22,1.0,0.74,0.52,0.22,0.61,0.31,0.21,0.87,0.38,0.23,0.3,0.93,0.22,0.22,0.22,0.21,0.21,0.21,0.19,0.19,0.18,0.18]},{"id":6,"bpm":128,"key":"F# menor","file":"beat06.mp3","start":15,"dur":92,"peaks":[0.25,0.21,0.23,0.19,0.19,0.2,1.0,0.69,0.51,0.55,0.22,0.22,0.69,0.37,0.68,0.91,0.51,0.51,0.56,0.22,0.23,0.68,0.24,0.2,1.0,0.69,0.66,0.56,0.65,0.38,0.68,0.24,0.21,0.89,0.53,0.49,0.22,0.2,0.21,0.19,0.19,0.2,0.23,0.2,0.38,0.55,0.22,0.22,0.69,0.35,0.7,0.91,0.51,0.51,0.56,0.22,0.23,0.68,0.24,0.2,1.0,0.69,0.66,0.57,0.65,0.38,0.61,0.22,0.19,0.33,0.21,0.18]},{"id":7,"bpm":130,"key":"D menor","file":"beat07.mp3","start":55,"dur":99,"peaks":[0.48,0.52,0.2,0.2,0.74,0.25,0.18,0.7,0.76,0.68,0.45,0.2,0.2,1.0,0.28,0.18,0.77,0.38,0.62,0.39,0.2,0.18,0.28,0.79,0.28,0.93,0.77,0.71,0.32,0.2,0.54,0.46,0.19,0.18,0.2,0.83,0.75,0.28,0.2,0.59,0.41,0.19,0.38,0.72,0.71,0.74,0.25,0.2,0.75,0.57,0.19,0.52,0.6,0.28,0.73,0.22,0.2,0.18,0.72,0.44,0.57,0.97,0.66,0.54,0.2,0.2,0.67,0.23,0.18,0.18,0.21,0.19]},{"id":8,"bpm":130,"key":"G menor","file":"beat08.mp3","start":52,"dur":143,"peaks":[0.19,0.2,0.21,0.2,0.2,0.65,0.34,0.54,0.59,0.34,0.21,0.2,0.21,0.2,0.7,0.2,0.69,0.67,0.21,0.21,0.2,0.21,0.22,1.0,0.23,0.65,0.68,0.23,0.21,0.21,0.2,0.2,0.67,0.67,0.64,0.72,0.2,0.21,0.2,0.2,0.58,0.29,0.65,0.2,0.7,0.2,0.21,0.2,0.2,0.6,0.33,0.51,0.57,0.51,0.2,0.21,0.21,0.21,0.66,0.64,0.6,0.58,0.4,0.2,0.21,0.21,0.2,0.31,0.34,0.3,0.23,0.18]},{"id":9,"bpm":130,"key":"G menor","file":"beat09.mp3","start":15,"dur":99,"peaks":[0.48,0.49,0.24,0.8,0.38,0.2,0.23,0.21,0.52,0.64,0.73,0.49,0.84,0.32,0.76,0.43,0.21,0.58,0.91,0.38,0.28,0.83,0.28,0.2,0.23,0.22,0.67,0.51,0.83,0.59,0.65,0.23,0.7,0.54,0.43,0.19,0.19,0.2,0.21,0.2,0.2,0.2,0.2,0.22,0.8,0.55,0.74,0.68,0.54,0.54,0.64,0.24,0.21,1.0,0.6,0.26,0.72,0.46,0.2,0.23,0.21,0.29,0.82,0.66,0.59,0.78,0.35,0.42,0.25,0.29,0.18,0.18]},{"id":10,"bpm":140,"key":"F menor","file":"beat10.mp3","start":120,"dur":213,"peaks":[0.33,1.0,0.6,0.21,0.18,0.19,0.89,0.49,0.19,0.73,0.31,0.2,0.18,0.19,0.74,0.61,0.73,0.64,0.27,0.2,0.18,0.19,0.58,0.42,0.73,0.53,0.54,0.21,0.18,0.18,0.48,0.68,0.75,0.54,1.0,0.54,0.2,0.18,0.23,0.95,0.74,0.61,0.77,0.28,0.2,0.18,0.19,0.75,0.57,0.66,0.62,0.28,0.22,0.19,0.2,0.65,0.37,0.19,0.55,0.49,0.21,0.18,0.19,0.51,0.61,0.77,0.54,0.63,0.48,0.33,0.25,0.18]},{"id":11,"bpm":140,"key":"D# menor","file":"beat11.mp3","start":47,"dur":85,"peaks":[0.19,0.2,0.2,0.91,0.69,0.71,0.88,0.29,0.86,0.34,0.19,0.81,0.39,0.21,0.33,0.88,0.32,0.2,0.21,0.67,0.58,0.93,0.73,0.59,0.52,0.7,0.19,0.46,0.8,0.3,0.36,1.0,0.2,0.19,0.19,0.2,0.93,0.72,0.66,0.9,0.25,0.9,0.3,0.2,0.85,0.34,0.21,0.38,0.86,0.29,0.2,0.21,0.72,0.52,0.95,0.78,0.51,0.6,0.62,0.19,0.52,0.76,0.28,0.45,0.93,0.2,0.2,0.19,0.37,0.19,0.18,0.18]},{"id":12,"bpm":142,"key":"B menor","file":"beat12.mp3","start":79,"dur":135,"peaks":[0.18,0.19,0.19,0.19,0.2,0.21,0.93,0.6,0.29,0.9,0.61,0.28,0.21,0.19,0.18,0.18,0.2,0.85,0.64,0.92,0.65,0.91,0.93,0.66,0.36,0.79,0.67,0.36,0.21,0.19,0.19,0.19,1.0,0.92,0.71,0.43,0.74,1.0,0.91,0.73,0.44,0.66,0.72,0.44,0.21,0.19,0.19,0.18,0.2,0.6,0.73,0.8,0.78,0.75,0.9,0.85,0.52,0.37,0.91,0.54,0.19,0.2,0.19,0.18,0.75,0.7,0.92,0.41,0.23,0.4,0.23,0.18]},{"id":13,"bpm":143,"key":"E menor","file":"beat13.mp3","start":19,"dur":107,"peaks":[0.29,0.93,0.84,0.45,0.32,0.19,0.19,0.19,0.21,0.64,0.43,0.51,0.61,0.19,0.19,0.19,0.8,0.74,1.0,0.45,0.36,0.22,0.21,0.2,0.23,0.63,0.41,0.46,0.7,0.19,0.19,0.19,0.75,0.77,1.0,0.45,0.39,0.22,0.21,0.2,0.23,0.63,0.38,0.46,0.72,0.19,0.19,0.19,0.75,0.73,0.76,0.45,0.4,0.19,0.19,0.19,0.2,0.27,0.36,0.46,0.41,0.19,0.19,0.19,0.4,0.47,0.44,0.35,0.28,0.18,0.18,0.18]}];
+const BEATS=[{"id":14,"bpm":130,"key":"D menor","genre":"Funk","file":"beat14.mp3","start":88,"dur":164,"peaks":[0.23,0.91,0.61,0.52,0.69,0.89,0.9,0.38,0.47,0.33,0.95,0.59,0.46,0.82,0.87,0.81,0.4,0.98,0.84,0.99,0.5,0.48,0.3,0.27,0.35,0.65,0.9,0.8,1.0,0.46,0.48,0.9,0.95,0.59,0.81,0.9,0.73,0.95,0.43,0.48,0.93,0.95,0.56,0.86,0.89,0.82,0.83,0.41,0.49,0.95,0.96,0.49,0.91,0.87,0.66,0.38,0.5,0.37,0.27,0.36,0.39,0.47,0.31,0.55,0.38,0.52,0.35,0.2,0.19,0.25,0.22,0.19]},{"id":15,"bpm":130,"key":"C menor","genre":"Funk","file":"beat15.mp3","start":14,"dur":135,"peaks":[0.24,0.55,0.72,0.38,0.72,0.6,0.91,0.39,0.72,0.39,0.92,0.61,0.55,0.62,0.7,0.85,0.38,0.72,0.38,0.98,0.47,0.72,0.42,0.7,0.83,0.38,0.72,0.43,1.0,0.38,0.74,0.39,0.69,0.22,0.24,0.24,0.24,0.82,0.41,0.72,0.39,0.88,0.61,0.52,0.64,0.71,0.87,0.38,0.72,0.38,0.95,0.47,0.7,0.46,0.74,0.84,0.38,0.72,0.38,0.99,0.34,0.74,0.4,0.83,0.74,0.38,0.72,0.58,0.89,0.33,0.38,0.21]},{"id":1,"bpm":116,"key":"G menor","genre":"Trap","file":"beat01.mp3","start":33,"dur":116,"peaks":[0.4,0.69,0.72,0.71,0.75,0.67,0.73,0.4,0.51,1.0,0.8,0.75,0.69,0.69,0.64,0.59,0.7,0.57,0.7,0.7,0.7,0.71,0.71,0.68,0.65,0.76,0.64,0.67,0.61,0.93,0.78,0.74,0.69,0.64,0.63,0.63,0.58,0.82,0.73,0.77,0.77,0.74,0.7,0.69,0.67,0.65,0.63,0.28,0.64,0.71,0.73,0.7,0.68,0.66,0.62,0.61,0.59,0.58,0.58,0.7,0.76,0.73,0.72,0.69,0.67,0.65,0.58,0.45,0.33,0.27,0.22,0.18]},{"id":2,"bpm":120,"key":"F# menor","genre":"Trap","file":"beat02.mp3","start":18,"dur":98,"peaks":[0.18,0.19,0.18,0.18,1.0,0.41,0.86,0.19,0.18,0.18,0.69,0.56,0.71,0.78,0.56,0.19,0.2,0.19,0.18,0.19,0.19,0.87,0.38,0.18,0.19,1.0,0.43,0.62,0.19,0.19,0.18,0.18,0.36,0.87,0.19,0.2,0.18,0.18,0.19,0.19,0.19,0.18,0.87,0.39,0.95,0.28,0.18,0.18,0.19,1.0,0.43,0.62,0.99,0.22,0.19,0.19,0.18,0.19,0.19,0.36,0.88,0.19,0.19,0.86,0.39,0.77,0.22,0.18,0.46,0.29,0.22,0.18]},{"id":3,"bpm":125,"key":"A menor","genre":"Trap","file":"beat03.mp3","start":16,"dur":95,"peaks":[0.18,0.18,0.18,0.33,0.5,0.6,0.57,0.33,0.19,0.2,0.18,0.18,0.18,0.18,0.18,0.18,0.61,0.52,0.32,0.19,0.18,0.18,0.19,0.63,0.68,0.61,0.22,0.2,0.19,0.18,0.18,0.53,0.61,1.0,0.72,0.25,0.19,0.19,0.18,0.18,0.49,0.34,0.62,0.56,0.31,0.19,0.2,0.18,0.18,0.18,0.18,0.18,0.38,0.44,0.53,0.31,0.19,0.18,0.18,0.19,0.64,0.67,0.61,0.2,0.2,0.19,0.18,0.18,0.32,0.28,0.24,0.18]},{"id":4,"bpm":125,"key":"F# menor","genre":"Trap","file":"beat04.mp3","start":54,"dur":95,"peaks":[0.22,0.21,0.21,0.99,0.23,0.2,0.22,0.2,0.38,0.88,0.71,0.55,0.2,0.2,0.2,0.51,0.83,0.21,0.94,0.22,0.21,0.76,0.49,0.19,0.2,0.22,0.22,0.93,0.3,0.22,0.2,0.21,0.19,0.2,0.22,0.81,0.79,0.43,0.23,0.19,1.0,0.21,0.2,0.22,0.2,0.59,0.69,0.83,0.41,0.2,0.2,0.2,0.63,0.71,0.22,0.94,0.2,0.21,0.87,0.37,0.2,0.22,0.21,0.22,0.97,0.25,0.22,0.19,0.19,0.18,0.18,0.18]},{"id":5,"bpm":125,"key":"F menor","genre":"Trap","file":"beat05.mp3","start":122,"dur":172,"peaks":[0.18,0.98,0.98,0.25,0.23,0.79,0.46,0.22,0.22,0.22,0.21,0.2,0.23,0.99,0.55,0.72,0.22,0.57,0.35,0.21,0.8,0.46,0.23,0.23,0.99,0.23,0.22,0.22,0.21,0.21,0.22,0.22,0.23,0.21,0.21,0.23,0.22,0.21,0.21,0.99,0.23,0.23,0.87,0.37,0.23,0.22,0.22,0.21,0.21,0.22,1.0,0.74,0.52,0.22,0.61,0.31,0.21,0.87,0.38,0.23,0.3,0.93,0.22,0.22,0.22,0.21,0.21,0.21,0.19,0.19,0.18,0.18]},{"id":6,"bpm":128,"key":"F# menor","genre":"Trap","file":"beat06.mp3","start":15,"dur":92,"peaks":[0.25,0.21,0.23,0.19,0.19,0.2,1.0,0.69,0.51,0.55,0.22,0.22,0.69,0.37,0.68,0.91,0.51,0.51,0.56,0.22,0.23,0.68,0.24,0.2,1.0,0.69,0.66,0.56,0.65,0.38,0.68,0.24,0.21,0.89,0.53,0.49,0.22,0.2,0.21,0.19,0.19,0.2,0.23,0.2,0.38,0.55,0.22,0.22,0.69,0.35,0.7,0.91,0.51,0.51,0.56,0.22,0.23,0.68,0.24,0.2,1.0,0.69,0.66,0.57,0.65,0.38,0.61,0.22,0.19,0.33,0.21,0.18]},{"id":7,"bpm":130,"key":"D menor","genre":"Trap","file":"beat07.mp3","start":55,"dur":99,"peaks":[0.48,0.52,0.2,0.2,0.74,0.25,0.18,0.7,0.76,0.68,0.45,0.2,0.2,1.0,0.28,0.18,0.77,0.38,0.62,0.39,0.2,0.18,0.28,0.79,0.28,0.93,0.77,0.71,0.32,0.2,0.54,0.46,0.19,0.18,0.2,0.83,0.75,0.28,0.2,0.59,0.41,0.19,0.38,0.72,0.71,0.74,0.25,0.2,0.75,0.57,0.19,0.52,0.6,0.28,0.73,0.22,0.2,0.18,0.72,0.44,0.57,0.97,0.66,0.54,0.2,0.2,0.67,0.23,0.18,0.18,0.21,0.19]},{"id":8,"bpm":130,"key":"G menor","genre":"Trap","file":"beat08.mp3","start":52,"dur":143,"peaks":[0.19,0.2,0.21,0.2,0.2,0.65,0.34,0.54,0.59,0.34,0.21,0.2,0.21,0.2,0.7,0.2,0.69,0.67,0.21,0.21,0.2,0.21,0.22,1.0,0.23,0.65,0.68,0.23,0.21,0.21,0.2,0.2,0.67,0.67,0.64,0.72,0.2,0.21,0.2,0.2,0.58,0.29,0.65,0.2,0.7,0.2,0.21,0.2,0.2,0.6,0.33,0.51,0.57,0.51,0.2,0.21,0.21,0.21,0.66,0.64,0.6,0.58,0.4,0.2,0.21,0.21,0.2,0.31,0.34,0.3,0.23,0.18]},{"id":9,"bpm":130,"key":"G menor","genre":"Trap","file":"beat09.mp3","start":15,"dur":99,"peaks":[0.48,0.49,0.24,0.8,0.38,0.2,0.23,0.21,0.52,0.64,0.73,0.49,0.84,0.32,0.76,0.43,0.21,0.58,0.91,0.38,0.28,0.83,0.28,0.2,0.23,0.22,0.67,0.51,0.83,0.59,0.65,0.23,0.7,0.54,0.43,0.19,0.19,0.2,0.21,0.2,0.2,0.2,0.2,0.22,0.8,0.55,0.74,0.68,0.54,0.54,0.64,0.24,0.21,1.0,0.6,0.26,0.72,0.46,0.2,0.23,0.21,0.29,0.82,0.66,0.59,0.78,0.35,0.42,0.25,0.29,0.18,0.18]},{"id":10,"bpm":140,"key":"F menor","genre":"Trap","file":"beat10.mp3","start":120,"dur":213,"peaks":[0.33,1.0,0.6,0.21,0.18,0.19,0.89,0.49,0.19,0.73,0.31,0.2,0.18,0.19,0.74,0.61,0.73,0.64,0.27,0.2,0.18,0.19,0.58,0.42,0.73,0.53,0.54,0.21,0.18,0.18,0.48,0.68,0.75,0.54,1.0,0.54,0.2,0.18,0.23,0.95,0.74,0.61,0.77,0.28,0.2,0.18,0.19,0.75,0.57,0.66,0.62,0.28,0.22,0.19,0.2,0.65,0.37,0.19,0.55,0.49,0.21,0.18,0.19,0.51,0.61,0.77,0.54,0.63,0.48,0.33,0.25,0.18]},{"id":11,"bpm":140,"key":"D# menor","genre":"Trap","file":"beat11.mp3","start":47,"dur":85,"peaks":[0.19,0.2,0.2,0.91,0.69,0.71,0.88,0.29,0.86,0.34,0.19,0.81,0.39,0.21,0.33,0.88,0.32,0.2,0.21,0.67,0.58,0.93,0.73,0.59,0.52,0.7,0.19,0.46,0.8,0.3,0.36,1.0,0.2,0.19,0.19,0.2,0.93,0.72,0.66,0.9,0.25,0.9,0.3,0.2,0.85,0.34,0.21,0.38,0.86,0.29,0.2,0.21,0.72,0.52,0.95,0.78,0.51,0.6,0.62,0.19,0.52,0.76,0.28,0.45,0.93,0.2,0.2,0.19,0.37,0.19,0.18,0.18]},{"id":12,"bpm":142,"key":"B menor","genre":"Trap","file":"beat12.mp3","start":79,"dur":135,"peaks":[0.18,0.19,0.19,0.19,0.2,0.21,0.93,0.6,0.29,0.9,0.61,0.28,0.21,0.19,0.18,0.18,0.2,0.85,0.64,0.92,0.65,0.91,0.93,0.66,0.36,0.79,0.67,0.36,0.21,0.19,0.19,0.19,1.0,0.92,0.71,0.43,0.74,1.0,0.91,0.73,0.44,0.66,0.72,0.44,0.21,0.19,0.19,0.18,0.2,0.6,0.73,0.8,0.78,0.75,0.9,0.85,0.52,0.37,0.91,0.54,0.19,0.2,0.19,0.18,0.75,0.7,0.92,0.41,0.23,0.4,0.23,0.18]},{"id":13,"bpm":143,"key":"E menor","genre":"Trap","file":"beat13.mp3","start":19,"dur":107,"peaks":[0.29,0.93,0.84,0.45,0.32,0.19,0.19,0.19,0.21,0.64,0.43,0.51,0.61,0.19,0.19,0.19,0.8,0.74,1.0,0.45,0.36,0.22,0.21,0.2,0.23,0.63,0.41,0.46,0.7,0.19,0.19,0.19,0.75,0.77,1.0,0.45,0.39,0.22,0.21,0.2,0.23,0.63,0.38,0.46,0.72,0.19,0.19,0.19,0.75,0.73,0.76,0.45,0.4,0.19,0.19,0.19,0.2,0.27,0.36,0.46,0.41,0.19,0.19,0.19,0.4,0.47,0.44,0.35,0.28,0.18,0.18,0.18]}];
 const COLORS=['var(--or)','var(--cy)','var(--ye)'];
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
@@ -261,12 +320,12 @@ const grid=$('#grid');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const keyBand=b=>b.bpm<=125?0:b.bpm<=135?1:2;
 
-grid.innerHTML=BEATS.map((b,i)=>`<article class="card" id="b${i}" data-i="${i}" style="--c:${COLORS[keyBand(b)]};--r:${[-1.6,1.2,-0.6,1.8,-1.1,0.7][i%6]}deg">
+grid.innerHTML=BEATS.map((b,i)=>`<article class="card${b.genre==='Funk'?' funk':''}" id="b${i}" data-i="${i}" style="--c:${COLORS[keyBand(b)]};--r:${[-1.6,1.2,-0.6,1.8,-1.1,0.7][i%6]}deg">
 <div class="n">#${String(i+1).padStart(2,'0')}</div>
 <button class="heart" type="button" aria-label="Favoritar" aria-pressed="${favs.has(b.id)}">♥</button>
-<div class="bpm"><b>${b.bpm}</b><em>BPM</em></div>
-<span class="key">${b.key}</span>
-<div class="ctl"><button class="pbtn" type="button" aria-label="Tocar beat ${b.bpm} BPM ${b.key}">${PLAY}</button><canvas class="wave"></canvas></div>
+<div class="bpm"><b>${b.bpm}</b><em>BPM</em><span class="gen">${b.genre}</span></div>
+<span class="key">${b.genre==='Funk'?'Funk · ':''}${b.key}</span>
+<div class="ctl"><button class="pbtn" type="button" aria-label="Tocar beat ${b.genre} ${b.bpm} BPM ${b.key}">${PLAY}</button><canvas class="wave"></canvas></div>
 <div class="meta"><span>Prévia 30s</span><span class="t">0:00</span></div></article>`).join('');
 const cards=[...grid.children];
 
@@ -284,24 +343,24 @@ const ro=new ResizeObserver(drawAll); ro.observe(grid);
 
 function applyFilter(){
   let shown=0;
-  cards.forEach((c,i)=>{const b=BEATS[i];const ok=filter==='all'||(filter==='fav'?favs.has(b.id):['slow','mid','fast'][keyBand(b)]===filter);c.style.display=ok?'':'none';if(ok)shown++});
+  cards.forEach((c,i)=>{const b=BEATS[i];const ok=filter==='all'||(filter==='fav'?favs.has(b.id):filter==='funk'?b.genre==='Funk':filter==='trap'?b.genre==='Trap':['slow','mid','fast'][keyBand(b)]===filter);c.style.display=ok?'':'none';if(ok)shown++});
   $('#empty').style.display=shown?'none':'block'; drawAll();
 }
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{filter=ch.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));applyFilter()}));
 
 function meter(){const n=heard.size,t=BEATS.length;$('#mN').textContent=n+'/'+t;$('#mB').style.width=(n/t*100)+'%';
-  $('#mT').textContent=n===0?'Prévias ouvidas. O pack completo tem 150.':n<t?`Você já ouviu ${n}. O pack completo tem 150.`:'Ouviu todas as prévias! Os outros 137 estão no pack.'}
+  $('#mT').textContent=n===0?'Prévias ouvidas. O pack completo tem 150.':n<t?`Você já ouviu ${n}. O pack completo tem 150.`:`Ouviu todas as prévias! Os outros ${150-t} estão no pack.`}
 
 function initCtx(){ if(ctx) return; try{ctx=new (window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaElementSource(audio);an=ctx.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ctx.destination)}catch(e){ctx=null} }
 
-function setIcons(){const playing=!audio.paused;$('#pp').innerHTML=playing?PAUSE:PLAY;cards.forEach((c,i)=>{c.classList.toggle('on',i===cur);c.querySelector('.pbtn').innerHTML=(i===cur&&playing)?PAUSE:PLAY})}
+function setIcons(){const playing=!audio.paused;document.querySelectorAll('.qb').forEach(q=>{const on=cur>=0&&BEATS[cur].id===+q.dataset.q;q.classList.toggle('on',on);q.querySelector('i').innerHTML=(on&&playing)?PAUSE:PLAY});$('#pp').innerHTML=playing?PAUSE:PLAY;cards.forEach((c,i)=>{c.classList.toggle('on',i===cur);c.querySelector('.pbtn').innerHTML=(i===cur&&playing)?PAUSE:PLAY})}
 
 function play(i){
   initCtx(); if(ctx&&ctx.state==='suspended') ctx.resume();
   if(i===cur){ audio.paused?audio.play().catch(()=>{}):audio.pause(); return }
   const prev=cur; cur=i; audio.src=BEATS[i].file; audio.play().catch(()=>{});
   if(prev>=0) drawWave(prev);
-  $('#dkT').textContent=`#${String(i+1).padStart(2,'0')} · ${BEATS[i].bpm} BPM · ${BEATS[i].key}`;
+  $('#dkT').textContent=`${BEATS[i].genre} · ${BEATS[i].bpm} BPM · ${BEATS[i].key}`;
   $('#dock').classList.add('show');
   if(!heard.size||!window._vc){window._vc=1;try{fbq('track','ViewContent',{content_name:'Previa beat'})}catch(e){}}
   heard.add(BEATS[i].id); store.set('bl_heard',[...heard]); meter();
@@ -317,6 +376,8 @@ grid.addEventListener('click',e=>{
     if(i!==cur){play(i);audio.addEventListener('loadedmetadata',()=>{audio.currentTime=f*audio.duration},{once:true})}else if(audio.duration){audio.currentTime=f*audio.duration;if(audio.paused)audio.play()}return}
   if(e.target.closest('.pbtn')) play(i);
 });
+const qbs=[...document.querySelectorAll('.qb')];
+qbs.forEach(q=>q.addEventListener('click',()=>{const i=BEATS.findIndex(b=>b.id===+q.dataset.q);if(i>=0)play(i)}));
 $('#pp').onclick=()=>{cur<0?play(0):play(cur)};
 $('#next').onclick=()=>step(1); $('#prev').onclick=()=>step(-1);
 $('#playall').onclick=()=>{const v=visible();if(!v.length)return;const n=cur>=0?cur:v[0];if(n!==cur){play(n)}else if(audio.paused)audio.play();cards[n].scrollIntoView({block:'center',behavior:'smooth'})};
